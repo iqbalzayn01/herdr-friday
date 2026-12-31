@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+*.log
+*.error
+*.bak
+.vscode/
+.idea/
+mods/*/gpui-kit.d.ts
+mods/*/jsconfig.json
