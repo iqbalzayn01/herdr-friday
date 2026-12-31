@@ -1,3 +1,4 @@
+import { allocate, cat, names } from "./cats.js";
 import { div } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { panes, focused, run, shared, setShared, layout } from "herdr";
@@ -23,11 +24,12 @@ function workers(list, terms, focus) {
   return local.filter(a => a !== coordinator).slice(0,20);
 }
 
-export function boardPart(part, list, terms, t, cx) {
+export function boardPart(part, list, terms, t, cx, view) {
   const focus = focused();
   const pane = panes().find(p => p.pane === focus?.pane);
   const term = terms.find(a => a.address === focus?.terminal);
   const rows = workers(list, terms, focus);
+  view.slots = allocate(view.slots || new Map(),rows);
   const running = rows.filter(a => a.status === "working");
   const blocked = rows.filter(a => a.status === "blocked");
   const mode = shared(modeKey) || "Summary";
@@ -41,15 +43,16 @@ export function boardPart(part, list, terms, t, cx) {
   const agent = a => row().id("worker-"+a.address).flex_none().p(7).rounded(6)
     .cursor_pointer().hover(s=>s.bg(t.hover))
     .on_click(()=>run("agent.focus",{terminal:a.address}))
-    .child(label("["+a.address+"]", "#A6B89C"))
+    .child(cat(view.slots.get(a.address),a.status,Math.floor(Date.now()/250)))
     .child(v_flex().flex_1().min_w(0).gap(2)
       .child(label(a.pane_name || a.app || a.tab_name,t.foreground))
-      .child(label(a.status,t.dim,11)));
+      .child(label(names[view.slots.get(a.address)]+" · "+a.address+" · "+a.status,t.muted,11)));
   if(part==="monitor") return row().px(10).child(button("filter","Monitor · "+running.length,()=>setShared(filterKey,!filter),t,filter))
     .child(label("Workers "+rows.length+"/20",t.dim));
   const body = v_flex().id("friday-"+part+"-scroll").size_full().overflow_y_scrollbar().mode("hover").p(10).gap(8);
   if(part==="roster"){
     const visible=filter?running:rows;
+    view.moving = visible.length > 0;
     return visible.length?body.children(visible.map(agent)):body.child(label(filter?"No running workers":"No workers",t.dim));
   }
   const current = list.find(a=>a.address===focus?.terminal);

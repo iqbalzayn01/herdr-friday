@@ -2,9 +2,9 @@
 
 A pixel-art coordinator for the Herdr sidebar. Friday reacts to agent activity across terminals, from the first planning step to the final report.
 
-![Friday in Herdr across ten agent states](preview.png)
+![Friday](preview.png)
 
-The preview combines ten snapshots of the same sidebar position. One character appears at a time.
+The live Board uses your terminal metadata.
 
 ## Three-column Board
 
@@ -18,7 +18,7 @@ Optional metadata comes from terminal labels. Supply current, project-specific v
 hc label demo 'friday.prs=#12 Review UI|#17 Fix startup' 'friday.issues=#42 Missing icons' 'friday.cost=USD 1.20 today (UTC, project)' 'friday.quota=30/100 account, resets 00:00 UTC'
 ~~~
 
-Use one open item per pipe-separated entry. Update cost and quota strings at the source. Refresh redraws the latest local metadata. Missing values show Unavailable. GitHub and billing APIs require external data providers. DESIGN.md describes the longer-term layout target. Worker IDs currently use text markers. Friday is the animated character.
+Use one open item per pipe-separated entry. Update cost and quota strings at the source. Refresh redraws the latest local metadata. Missing values show Unavailable. GitHub and billing APIs require external data providers. DESIGN.md describes the longer-term layout target. Each of the 20 worker slots has a distinct cat. Active addresses retain their slot while the list is filtered. Assignments reset when the view reloads.
 
 Released under the MIT License.
 
@@ -81,3 +81,10 @@ https://github.com/OWNER/REPOSITORY
 ~~~
 
 See [RECIPE.md](RECIPE.md) for the layout specification and [LICENSE](LICENSE) for rights information.
+
+
+## Worker cats
+
+![Twenty Quiet Morning worker cats](art/workers.png)
+
+The roster uses one transparent atlas. Idle cats blink, working cats bob, blocked cats show an alert, completed cats sparkle and unknown states show a question mark. Names accompany the real agent address and status. The art/workers directory contains individual PNGs and editable SVGs.

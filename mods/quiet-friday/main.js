@@ -37,13 +37,17 @@ export default class Friday extends View {
     return current;
   }
 
-  init(options,cx) { if (props()?.part === "toolbar") cx.timer.every(1000, tick => { if (window()?.visible && agents().some(a=>a.focused && a.status==="working")) tick.notify(); }); }
+  init(options,cx) {
+    if (props()?.part === "roster") cx.timer.every(250, tick => {
+      if (this.moving && window()?.visible) tick.notify();
+    });
+    if (props()?.part === "toolbar") cx.timer.every(1000, tick => { if (window()?.visible && agents().some(a=>a.focused && a.status==="working")) tick.notify(); }); }
   render(cx) {
 
     const t = theme();
     const list = agents();
     const terms = terminals();
-    if (props()?.part) return boardPart(props().part, list, terms, t, cx);
+    if (props()?.part) return boardPart(props().part, list, terms, t, cx, this);
     const mapped = new Set(list.map(a => a.address));
     const extra = terms.filter(t => t.state === "live" && !mapped.has(t.address)
       && (t.status || t.report || t.program?.agent));

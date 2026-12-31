@@ -28,7 +28,7 @@ The quiet-friday mod uses GPUI elements and Herdr agents(), terminals(), theme()
 
 ## Watch out
 
-The full sheet contains 342 unique frames. Keep the image path synchronized with the folder name. Keep built-in mods from the host version. The coordinator summarizes activity across agents. Detailed poses depend on reported cues. Retain the current keymap. The repository preview shows multiple moments side by side.
+The full sheet contains 342 unique frames. Keep the image path synchronized with the folder name. Keep built-in mods from the host version. The coordinator summarizes activity across agents. Detailed poses depend on reported cues. Retain the current keymap. The cover features Friday in her idle pose.
 
 ## Done when
 
@@ -36,3 +36,5 @@ The full sheet contains 342 unique frames. Keep the image path synchronized with
 - The full sidebar displays one coordinator and the rail exposes its status on hover.
 - Working, blocked, done and idle switch poses. The ten test cases pass in tools/check.mjs.
 - Terminal input, Files, Changes and layout switching still work.
+
+The worker list uses cats.js and cats.png. Keep a unique slot per worker before filtering. The eight columns represent resting, blink, working, sparkle, blocked, done, unknown and alternating work frames. The 20 rows use the eight Quiet Morning master colors.

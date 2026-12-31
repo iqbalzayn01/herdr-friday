@@ -227,7 +227,7 @@ Refresh updates Board data for the current context, keeps the last good values v
 
 Use Friday's dark wavy hair, ivory shirt, sage trousers and slate shoes consistently across all coordinator poses. Anchor the feet and reserve the full transparent frame, including room for the laptop, gestures and indicators. Use nearest-neighbor sampling and preserve aspect ratio. The roster contains one Friday card.
 
-Use the [terminal sprites](art/terminal/) at 64 × 72 px for compact rows and the [full sprites](art/full/) at 108 × 120 px where space permits. Each folder supplies APNG and GIF. Load one format per character. Use a worker's own sprite when available. Until worker artwork is assigned, use a stable numbered pixel tile with a status marker. Keep the role and ID visible in text.
+Use the [terminal sprites](art/terminal/) at 64 × 72 px for compact rows and the [full sprites](art/full/) at 108 × 120 px where space permits. Each folder supplies APNG and GIF. Load one format per character. Use a worker's own sprite when available. Assign the 20 [worker cats](art/workers.png) by stable terminal address during the session. Retain a numbered tile as fallback. Keep the role and ID visible in text.
 
 | Friday pose | Activity cue |
 | --- | --- |
