@@ -18,13 +18,13 @@ done
 mkdir -p "$target/layouts"
 mkdir "$mod"
 cleanup() {
-  for item in main.js mod.json state.js atlas.js friday.png; do
+  for item in main.js board.js mod.json state.js atlas.js friday.png; do
     rm -f -- "$mod/$item"
   done
   rmdir "$mod" 2>/dev/null || true
 }
 trap cleanup EXIT
-cp "mods/$name/"{main.js,mod.json,state.js,atlas.js,friday.png} "$mod/"
+cp "mods/$name/"{main.js,board.js,mod.json,state.js,atlas.js,friday.png} "$mod/"
 herdr-app check "$mod"
 ( set -C; cat "layouts/$name.json" > "$layout" )
 trap - EXIT
