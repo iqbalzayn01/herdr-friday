@@ -6,6 +6,8 @@ Friday watches the agent list from the bottom of the sidebar. Her pose and a sho
 
 ## What you see
 
+Place Monitor and a scrollable worker roster under Friday. Add a toolbar under the tabs and a resizable 420 px Board beside the terminal. Arrange Workers and Token cost today above Pull requests and Issues. Put ChatGPT token quota across the bottom.
+
 The expanded sidebar starts at 268 px. Search, spaces and agents sit above a 106 px Friday block. The machine footer sits below it. Friday occupies 90 × 100 px beside her name, Coordinator role and current activity. The three text sizes are 15, 11 and 12 px. Inherit the app font and theme. Use the theme's blocked color for obstacles, oat #E5CFB9 for input and sage #A6B89C for other markers. Keep the right side available for tabs, terminal panes, Files and Changes.
 
 ## How it behaves
@@ -18,7 +20,9 @@ The expanded sidebar starts at 268 px. Search, spaces and agents sit above a 106
 
 ## Built from
 
-Start from the main layout in Herdr App 0.1.21. The root row contains sidebar and work. In the sidebar use sheet-side for top, spaces, agents and foot. Insert quiet-friday before sidebar-footer. In work, use sheet-tabs above work-body. Keep the active tab with sheet-pane headers and the Files and Changes panel with bare set to true.
+Use board.js for monitor, roster, toolbar and board blocks. Use terminal labels for optional metrics as described in README.md. Use shared view state for the monitor filter and selected Board view.
+
+Start from the main layout in Herdr App 0.1.21. The root row contains sidebar and work. In the sidebar use sheet-side for top, spaces, agents and foot. Insert quiet-friday immediately below sidebar-top. In work, use sheet-tabs above work-body. Keep the active tab with sheet-pane headers and the Files and Changes panel with bare set to true.
 
 The quiet-friday mod uses GPUI elements and Herdr agents(), terminals(), theme(), layout() and window(). state.js chooses the pose from status, active children, report text, activity labels and title. main.js schedules the next distinct frame using the host clock and a single pending callback. atlas.js indexes 50 steps per pose into friday.png, a 19 × 18 sheet of 108 × 120 transparent cells. Crop to one cell. The mod runs entirely inside Herdr.
 

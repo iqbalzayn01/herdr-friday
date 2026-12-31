@@ -1,7 +1,8 @@
+import { boardPart } from "./board.js";
 import { frames } from "./atlas.js";
 import { View, div, image } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
-import { agents, terminals, theme, layout, window } from "herdr";
+import { agents, terminals, theme, layout, window, props } from "herdr";
 import { selectPose } from "./state.js";
 
 const names = {idle:"Idle", running:"Running", reviewing:"Reviewing", reporting:"Reporting", delegating:"Delegating", planning:"Planning", waiting:"Waiting for input", blocked:"Blocked", done:"Done", unknown:"Unknown"};
@@ -36,11 +37,13 @@ export default class Friday extends View {
     return current;
   }
 
+  init(options,cx) { if (props()?.part === "toolbar") cx.timer.every(1000, tick => { if (window()?.visible && agents().some(a=>a.focused && a.status==="working")) tick.notify(); }); }
   render(cx) {
 
     const t = theme();
     const list = agents();
     const terms = terminals();
+    if (props()?.part) return boardPart(props().part, list, terms, t, cx);
     const mapped = new Set(list.map(a => a.address));
     const extra = terms.filter(t => t.state === "live" && !mapped.has(t.address)
       && (t.status || t.report || t.program?.agent));

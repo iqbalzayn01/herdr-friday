@@ -1,0 +1,188 @@
+{
+  "character": "Friday",
+  "frames": 50,
+  "frameMs": 80,
+  "loop": true,
+  "poses": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "state": "idle",
+      "description": "Siaga",
+      "full": {
+        "w": 108,
+        "h": 120,
+        "gif": "full/01-idle.gif",
+        "apng": "full/01-idle.apng"
+      },
+      "terminal": {
+        "w": 64,
+        "h": 72,
+        "gif": "terminal/01-idle.gif",
+        "apng": "terminal/01-idle.apng"
+      }
+    },
+    {
+      "id": "running",
+      "label": "Running",
+      "state": "working",
+      "description": "Mengetik perintah",
+      "full": {
+        "w": 108,
+        "h": 120,
+        "gif": "full/02-running.gif",
+        "apng": "full/02-running.apng"
+      },
+      "terminal": {
+        "w": 64,
+        "h": 72,
+        "gif": "terminal/02-running.gif",
+        "apng": "terminal/02-running.apng"
+      }
+    },
+    {
+      "id": "planning",
+      "label": "Planning",
+      "state": "working",
+      "description": "Menyusun rencana",
+      "full": {
+        "w": 108,
+        "h": 120,
+        "gif": "full/03-planning.gif",
+        "apng": "full/03-planning.apng"
+      },
+      "terminal": {
+        "w": 64,
+        "h": 72,
+        "gif": "terminal/03-planning.gif",
+        "apng": "terminal/03-planning.apng"
+      }
+    },
+    {
+      "id": "delegating",
+      "label": "Delegating",
+      "state": "working",
+      "description": "Membagi tugas",
+      "full": {
+        "w": 108,
+        "h": 120,
+        "gif": "full/04-delegating.gif",
+        "apng": "full/04-delegating.apng"
+      },
+      "terminal": {
+        "w": 64,
+        "h": 72,
+        "gif": "terminal/04-delegating.gif",
+        "apng": "terminal/04-delegating.apng"
+      }
+    },
+    {
+      "id": "reviewing",
+      "label": "Reviewing",
+      "state": "working",
+      "description": "Memeriksa hasil",
+      "full": {
+        "w": 108,
+        "h": 120,
+        "gif": "full/05-reviewing.gif",
+        "apng": "full/05-reviewing.apng"
+      },
+      "terminal": {
+        "w": 64,
+        "h": 72,
+        "gif": "terminal/05-reviewing.gif",
+        "apng": "terminal/05-reviewing.apng"
+      }
+    },
+    {
+      "id": "waiting",
+      "label": "Waiting for input",
+      "state": "blocked",
+      "description": "Menunggu jawaban",
+      "full": {
+        "w": 108,
+        "h": 120,
+        "gif": "full/06-waiting.gif",
+        "apng": "full/06-waiting.apng"
+      },
+      "terminal": {
+        "w": 64,
+        "h": 72,
+        "gif": "terminal/06-waiting.gif",
+        "apng": "terminal/06-waiting.apng"
+      }
+    },
+    {
+      "id": "blocked",
+      "label": "Blocked",
+      "state": "blocked",
+      "description": "Perlu bantuan",
+      "full": {
+        "w": 108,
+        "h": 120,
+        "gif": "full/07-blocked.gif",
+        "apng": "full/07-blocked.apng"
+      },
+      "terminal": {
+        "w": 64,
+        "h": 72,
+        "gif": "terminal/07-blocked.gif",
+        "apng": "terminal/07-blocked.apng"
+      }
+    },
+    {
+      "id": "done",
+      "label": "Done",
+      "state": "done",
+      "description": "Tugas selesai",
+      "full": {
+        "w": 108,
+        "h": 120,
+        "gif": "full/08-done.gif",
+        "apng": "full/08-done.apng"
+      },
+      "terminal": {
+        "w": 64,
+        "h": 72,
+        "gif": "terminal/08-done.gif",
+        "apng": "terminal/08-done.apng"
+      }
+    },
+    {
+      "id": "reporting",
+      "label": "Reporting",
+      "state": "working",
+      "description": "Menyampaikan ringkasan",
+      "full": {
+        "w": 108,
+        "h": 120,
+        "gif": "full/09-reporting.gif",
+        "apng": "full/09-reporting.apng"
+      },
+      "terminal": {
+        "w": 64,
+        "h": 72,
+        "gif": "terminal/09-reporting.gif",
+        "apng": "terminal/09-reporting.apng"
+      }
+    },
+    {
+      "id": "unknown",
+      "label": "Unknown",
+      "state": "unknown",
+      "description": "Status belum diketahui",
+      "full": {
+        "w": 108,
+        "h": 120,
+        "gif": "full/10-unknown.gif",
+        "apng": "full/10-unknown.apng"
+      },
+      "terminal": {
+        "w": 64,
+        "h": 72,
+        "gif": "terminal/10-unknown.gif",
+        "apng": "terminal/10-unknown.apng"
+      }
+    }
+  ]
+}

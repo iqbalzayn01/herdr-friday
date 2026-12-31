@@ -227,6 +227,29 @@
           "window_drag": true
         },
         {
+          "id": "friday",
+          "type": "block",
+          "size": {
+            "px": 106
+          },
+          "content": {
+            "mod": "quiet-friday"
+          }
+        },
+        {
+          "id": "friday-monitor",
+          "type": "block",
+          "content": {
+            "mod": "quiet-friday",
+            "props": {
+              "part": "monitor"
+            }
+          },
+          "size": {
+            "px": 32
+          }
+        },
+        {
           "id": "sidebar-lists",
           "type": "column",
           "children": [
@@ -245,16 +268,16 @@
               "min": 90
             },
             {
-              "id": "agents",
+              "id": "friday-roster",
               "type": "block",
               "content": {
-                "mod": "sheet-side",
+                "mod": "quiet-friday",
                 "props": {
-                  "part": "agents"
+                  "part": "roster"
                 }
               },
               "size": {
-                "weight": 1
+                "weight": 2
               },
               "min": 90
             }
@@ -264,16 +287,6 @@
             "color": "border",
             "hover": "accent",
             "active": "accent"
-          }
-        },
-        {
-          "id": "friday",
-          "type": "block",
-          "size": {
-            "px": 106
-          },
-          "content": {
-            "mod": "quiet-friday"
           }
         },
         {
@@ -311,6 +324,19 @@
             "px": 46
           },
           "window_drag": true
+        },
+        {
+          "id": "friday-toolbar",
+          "type": "block",
+          "content": {
+            "mod": "quiet-friday",
+            "props": {
+              "part": "toolbar"
+            }
+          },
+          "size": {
+            "px": 36
+          }
         },
         {
           "id": "work-body",
@@ -401,6 +427,21 @@
                     1,
                     0
                   ]
+                },
+                {
+                  "id": "friday-board",
+                  "type": "block",
+                  "content": {
+                    "mod": "quiet-friday",
+                    "props": {
+                      "part": "board"
+                    }
+                  },
+                  "size": {
+                    "px": 420
+                  },
+                  "min": 300,
+                  "max": 850
                 }
               ],
               "background": "background",
